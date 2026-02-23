@@ -1,0 +1,67 @@
+@model Flights.Models.Flight
+@{
+    string title = ViewBag.Action + " Flight";
+    ViewData["Title"] = title;
+}
+
+<h2>@ViewBag.Title</h2>
+
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <!-- Flight Number -->
+    <div class="mb-3">
+        <label asp-for="FlightNumber" class="form-label"></label>
+
+        @if (Model.FlightId == 0)
+        {
+            <input asp-for="FlightNumber" class="form-control" />
+        }
+        else
+        {
+            <input asp-for="FlightNumber" class="form-control" readonly />
+        }
+
+        <span asp-validation-for="FlightNumber" class="text-danger"></span>
+    </div>
+
+    <!-- From City -->
+    <div class="mb-3">
+        <label asp-for="FromCity" class="form-label"></label>
+        <select asp-for="FromCity" class="form-select"
+                asp-items="ViewBag.Cities">
+            <option value="">Select City</option>
+        </select>
+        <span asp-validation-for="FromCity" class="text-danger"></span>
+    </div>
+
+    <!-- To City -->
+    <div class="mb-3">
+        <label asp-for="ToCity" class="form-label"></label>
+        <select asp-for="ToCity" class="form-select"
+                asp-items="ViewBag.Cities">
+            <option value="">Select City</option>
+        </select>
+        <span asp-validation-for="ToCity" class="text-danger"></span>
+    </div>
+
+    <!-- Date -->
+    <div class="mb-3">
+        <label asp-for="Date" class="form-label"></label>
+        <input asp-for="Date" class="form-control" type="date" />
+        <span asp-validation-for="Date" class="text-danger"></span>
+    </div>
+
+    <!-- Price -->
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <input type="hidden" asp-for="FlightId" />
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-controller="Home" asp-action="Index"
+       class="btn btn-secondary">Cancel</a>
+</form>
